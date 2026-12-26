@@ -27,6 +27,8 @@ ESLint and Knip suppressions with `bunx eslint . --prune-suppressions` and
 `bunx knip --prune-suppressions`. Review changes to `.jscpd-baseline.json`
 after removing duplicates. Do not baseline new violations.
 
+See [Contributing](CONTRIBUTING.md).
+
 <!-- - **Framework**: [Next.js](https://nextjs.org/) -->
 <!-- - **Deployment**: [Vercel](https://vercel.com) -->
 <!-- - **Styling**: [Tailwind CSS](https://tailwindcss.com) -->
