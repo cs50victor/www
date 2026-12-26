@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "suppressions": {
+    "app/fun/pdf-speed-reader/lib/types.ts": {
+      "types": {
+        "LineData": {},
+        "ReaderState": {}
+      }
+    },
+    "components/brutalist-work-grid.tsx": {
+      "files": {
+        "components/brutalist-work-grid.tsx": {}
+      }
+    },
+    "components/kibo-ui/code-block/index.tsx": {
+      "files": {
+        "components/kibo-ui/code-block/index.tsx": {}
+      }
+    },
+    "components/kibo-ui/snippet/code-snippet.tsx": {
+      "files": {
+        "components/kibo-ui/snippet/code-snippet.tsx": {}
+      }
+    },
+    "components/kibo-ui/snippet/index.tsx": {
+      "files": {
+        "components/kibo-ui/snippet/index.tsx": {}
+      }
+    },
+    "components/motion-primitives/progressive-blur.tsx": {
+      "files": {
+        "components/motion-primitives/progressive-blur.tsx": {}
+      }
+    },
+    "components/ui/button.tsx": {
+      "exports": {
+        "buttonVariants": {}
+      }
+    },
+    "components/ui/collapsible.tsx": {
+      "files": {
+        "components/ui/collapsible.tsx": {}
+      }
+    },
+    "components/ui/dialog.tsx": {
+      "files": {
+        "components/ui/dialog.tsx": {}
+      }
+    },
+    "components/ui/input.tsx": {
+      "files": {
+        "components/ui/input.tsx": {}
+      }
+    },
+    "components/ui/morphing-dialog.tsx": {
+      "files": {
+        "components/ui/morphing-dialog.tsx": {}
+      }
+    },
+    "components/ui/orb.tsx": {
+      "types": {
+        "AgentState": {}
+      }
+    },
+    "components/ui/select.tsx": {
+      "files": {
+        "components/ui/select.tsx": {}
+      }
+    },
+    "components/ui/spotlight.tsx": {
+      "files": {
+        "components/ui/spotlight.tsx": {}
+      }
+    },
+    "components/ui/tabs.tsx": {
+      "files": {
+        "components/ui/tabs.tsx": {}
+      }
+    },
+    "components/ui/text-loop.tsx": {
+      "files": {
+        "components/ui/text-loop.tsx": {}
+      }
+    },
+    "components/ui/tooltip.tsx": {
+      "files": {
+        "components/ui/tooltip.tsx": {}
+      }
+    },
+    "hooks/useClickOutside.tsx": {
+      "files": {
+        "hooks/useClickOutside.tsx": {}
+      }
+    },
+    "lib/constants.ts": {
+      "exports": {
+        "EMAIL": {},
+        "PROFESSION": {},
+        "WORKS": {}
+      }
+    },
+    "lib/posts.ts": {
+      "files": {
+        "lib/posts.ts": {}
+      }
+    },
+    "package.json": {
+      "dependencies": {
+        "@icons-pack/react-simple-icons": {},
+        "@radix-ui/react-collapsible": {},
+        "@radix-ui/react-dialog": {},
+        "@radix-ui/react-select": {},
+        "@radix-ui/react-tabs": {},
+        "@radix-ui/react-use-controllable-state": {},
+        "@ungap/custom-elements-builtin": {},
+        "ai": {},
+        "harden-react-markdown": {},
+        "katex": {},
+        "pdfjs-dist": {},
+        "react-icons": {},
+        "react-syntax-highlighter": {},
+        "rehype-katex": {},
+        "remark-gfm": {},
+        "remark-math": {},
+        "use-stick-to-bottom": {},
+        "x-frame-bypass": {}
+      },
+      "devDependencies": {
+        "@types/react-syntax-highlighter": {},
+        "gray-matter": {}
+      }
+    },
+    "postcss.config.mjs": {
+      "unlisted": {
+        "postcss-load-config": {}
+      }
+    }
+  }
+}
