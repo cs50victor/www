@@ -13,7 +13,7 @@ bun run check
 `bun run hooks` installs a pre-commit hook that lints staged JS and TypeScript
 with ESLint and Prettier. Check for existing local hooks before installing.
 `bun run check` runs the same checks as PR CI: Next.js lint rules, formatting,
-complexity, duplicate detection, Bun tests (including the generator CLI),
+complexity, Knip, duplicate detection, Bun tests (including the generator CLI),
 text and LCOV coverage, a production build and strict TypeScript.
 The check uses a placeholder worker key only for the build because the Jamie
 route validates it on import. Do not deploy that output.
@@ -23,8 +23,9 @@ set `JAMIE_WORKER_API_KEY` in your environment. Google Fonts requires network
 access during the build.
 
 Keep existing debt separate from new findings. When fixing old issues, prune
-ESLint suppressions with `bunx eslint . --prune-suppressions`.
-Review changes to `.jscpd-baseline.json` after removing duplicates. Do not baseline new violations.
+ESLint and Knip suppressions with `bunx eslint . --prune-suppressions` and
+`bunx knip --prune-suppressions`. Review changes to `.jscpd-baseline.json`
+after removing duplicates. Do not baseline new violations.
 
 <!-- - **Framework**: [Next.js](https://nextjs.org/) -->
 <!-- - **Deployment**: [Vercel](https://vercel.com) -->
