@@ -21,31 +21,29 @@ type SocialLink = {
 }
 
 export const WEBSITE_URL = 'https://vic.so'
-export const NAME = 'Victor A.';
-export const PROFESSION = 'Software Engineer';
-export const ABOUT = `I'm a software engineer based in <cursor:washington>Washington</cursor>.
-
-Currently at <cursor:openinterpreter>Open Interpreter</cursor>, building more intuitive and accessible ways to interact with computers using AI.`;
+export const NAME = 'Victor A.'
+export const PROFESSION = 'Senior Software Engineer'
+export const DESCRIPTION = 'Victor A. is an engineer at Ramp currently building Glass. Previously at Open Interpreter.'
 
 export const CURSOR_IMAGES = {
-  washington: {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Seattle_from_Space_Needle.jpg/1920px-Seattle_from_Space_Needle.jpg",
-    alt: "Seattle skyline from Space Needle"
+  ramp: {
+    src: '/images/ramp-card.webp',
+    alt: 'A black Ramp corporate card on a yellow background',
   },
   openinterpreter: {
     src: "https://i.pinimg.com/550x/6c/ba/42/6cba42235e16f44245ce5f6c94ac5b10.jpg",
     alt: "Open Interpreter logo"
   },
   factset: {
-    src: "https://www.nasdaq.com/sites/acquia.prod/files/styles/1370x700/public/kwhen/FDS-f93ac4cb-a80d-4cc8-b734-0de6900bff07.png",
-    alt: "Factset Research Systems"
+    src: "https://avatars.githubusercontent.com/u/660378?s=200&v=4",
+    alt: "FactSet Research Systems"
   },
   concorduniversity: {
     src: "https://static.wixstatic.com/media/669cfa_af84ca57b7834090805611e9f0f6d77d~mv2.jpg/v1/fill/w_1000,h_750,al_c,q_85,usm_0.66_1.00_0.01/669cfa_af84ca57b7834090805611e9f0f6d77d~mv2.jpg",
     alt: "Concord University"
   },
   twilio: {
-    src: "https://cloudfront-us-east-2.images.arcpublishing.com/reuters/B4ZHB2UORBO3REYBCQZX6TQ6PQ.jpg",
+    src: "https://github.com/twilio.png?size=200",
     alt: "Twilio"
   }
 };
@@ -71,63 +69,84 @@ export const WORKS: Work[] = [
   },
 ]
 
+const CUMBERLANDS_LOGO = 'https://cdn.shopify.com/s/files/1/0023/7787/5568/collections/1084.jpg'
+
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
-    company: "Open Interpreter",
-    img_src: "https://i.pinimg.com/550x/6c/ba/42/6cba42235e16f44245ce5f6c94ac5b10.jpg",
-    title: "Software Engineer",
-    start: "2024",
-    end: "Now",
-    link: "https://www.openinterpreter.com/",
+    company: 'Ramp',
+    img_src: '/images/ramp.svg',
+    title: `${PROFESSION}, Applied AI`,
+    achievement_summary: 'I build collaboration features for Ramp’s desktop and web apps.',
+    start: '2026',
+    end: 'Present',
+    link: 'https://ramp.com/',
   },
   {
-    company: "University of the Cumberlands",
-    img_src: "https://cdn.shopify.com/s/files/1/0023/7787/5568/collections/1084.jpg",
-    title: "Master of Science in Data Science",
-    start: "2023",
-    end: "Now",
-    link: "/",
+    company: 'University of the Cumberlands',
+    img_src: CUMBERLANDS_LOGO,
+    title: 'M.S. in Artificial Intelligence',
+    start: '2026',
+    end: 'Present',
+    link: 'https://www.ucumberlands.edu/academics/graduate/masters-artificial-intelligence',
+  },
+  {
+    company: 'Open Interpreter',
+    img_src: CURSOR_IMAGES.openinterpreter.src,
+    title: 'Senior Software Engineer',
+    achievement_summary: 'I built a sandbox so people could control what code an agent ran on their computers.',
+    start: '2024',
+    end: '2026',
+    link: 'https://www.openinterpreter.com/',
+  },
+  {
+    company: 'University of the Cumberlands',
+    img_src: CUMBERLANDS_LOGO,
+    title: 'M.S. in Data Science',
+    start: '2023',
+    end: '2026',
+    link: 'https://www.ucumberlands.edu/academics/graduate/masters-data-science',
   },
   {
     company: "FactSet Research Systems Inc.",
-    img_src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIv8a4rXpRc6wJrzl7DRmfBK6hfp4NI4J0hg&s",
+    img_src: CURSOR_IMAGES.factset.src,
     title: "Software Engineer",
-    achievement_summary: "Engineering Department Trailblazer award nominee.",
+    achievement_summary: "I built the onboarding API and earned a Trailblazer Award nomination.",
     start: "2022",
     end: "2023",
     link: "https://www.factset.com/",
   },
   {
     company: "Concord University (Department of Physical and Environmental Sciences)",
-    img_src: "https://static.wixstatic.com/media/669cfa_af84ca57b7834090805611e9f0f6d77d~mv2.jpg/v1/fill/w_1000,h_750,al_c,q_85,usm_0.66_1.00_0.01/669cfa_af84ca57b7834090805611e9f0f6d77d~mv2.jpg",
+    img_src: CURSOR_IMAGES.concorduniversity.src,
     title: "Full Stack Software Engineer",
+    achievement_summary: "I rebuilt the Microanalytical Laboratory website and prototyped a system for tracking rock samples.",
     start: "2021",
     end: "2022",
     link: "https://github.com/concord-epma/concord-sparrow",
   },
   {
     company: "Twilio",
-    img_src: "https://cloudfront-us-east-2.images.arcpublishing.com/reuters/B4ZHB2UORBO3REYBCQZX6TQ6PQ.jpg",
-    title: "Solutions Engineer",
-    achievement_summary: "Founding solutions engineering intern class.",
+    img_src: CURSOR_IMAGES.twilio.src,
+    title: "Solutions Engineer Intern",
+    achievement_summary: "I joined Twilio’s first class of solutions engineering interns.",
     start: "2021",
     end: "2021",
     link: "https://twilio.com/blog/solutions-engineering-intern",
   },
   {
     company: "Concord University",
-    img_src: "https://static.wixstatic.com/media/669cfa_af84ca57b7834090805611e9f0f6d77d~mv2.jpg/v1/fill/w_1000,h_750,al_c,q_85,usm_0.66_1.00_0.01/669cfa_af84ca57b7834090805611e9f0f6d77d~mv2.jpg",
-    title: "BS in Computer Science + minor in psychology",
-    achievement_summary: "Honors / Cum Laude.",
+    img_src: CURSOR_IMAGES.concorduniversity.src,
+    title: "B.S. in Computer Science",
+    achievement_summary: "Minor in psychology. Graduated cum laude.",
     start: "2018",
     end: "2022",
     link: "https://www.concord.edu/",
   },
   {
     company: "Bonner Foundation",
-    img_src: "https://static.wixstatic.com/media/669cfa_af84ca57b7834090805611e9f0f6d77d~mv2.jpg/v1/fill/w_1000,h_750,al_c,q_85,usm_0.66_1.00_0.01/669cfa_af84ca57b7834090805611e9f0f6d77d~mv2.jpg",
+    img_src: CURSOR_IMAGES.concorduniversity.src,
     title: "Bonner Scholar",
-    achievement_summary: "Over 1,500 hours served in the Athens community through gardening, tutoring, and assisting with managing the Athens bike trail program.",
+    achievement_summary: "I spent over 1,500 hours gardening, tutoring, and helping run the bike trail program in Athens, West Virginia.",
     start: "2019",
     end: "2022",
     link: "https://www.bonner.org/",
@@ -142,7 +161,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     link: `mailto:${EMAIL}`,
   },
   {
-    label: 'Github',
+    label: 'GitHub',
     link: 'https://github.com/cs50victor',
   },
   {

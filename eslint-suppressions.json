@@ -111,23 +111,12 @@
       "count": 1
     },
     "prettier/prettier": {
-      "count": 52
-    }
-  },
-  "app/opengraph-image.tsx": {
-    "prettier/prettier": {
-      "count": 4
+      "count": 49
     }
   },
   "app/page.tsx": {
-    "@next/next/no-img-element": {
-      "count": 1
-    },
     "prettier/prettier": {
-      "count": 57
-    },
-    "react-hooks/exhaustive-deps": {
-      "count": 1
+      "count": 55
     }
   },
   "app/sitemap.ts": {
@@ -193,14 +182,6 @@
     },
     "react-hooks/set-state-in-effect": {
       "count": 1
-    }
-  },
-  "components/cursor-text.tsx": {
-    "@next/next/no-img-element": {
-      "count": 1
-    },
-    "prettier/prettier": {
-      "count": 27
     }
   },
   "components/jamie-horizontal-timeline.tsx": {
@@ -333,7 +314,7 @@
   },
   "lib/constants.ts": {
     "prettier/prettier": {
-      "count": 68
+      "count": 51
     }
   },
   "lib/nameGenerator.ts": {

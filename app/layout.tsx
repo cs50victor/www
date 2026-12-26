@@ -5,7 +5,7 @@ import { Footer } from './footer'
 import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from 'next-themes'
 import { Geist, Geist_Mono, EB_Garamond, Mona_Sans, Bebas_Neue } from 'next/font/google';
-import { WEBSITE_URL } from '@/lib/constants'
+import { DESCRIPTION, WEBSITE_URL } from '@/lib/constants'
 import localFont from 'next/font/local';
 
 const monaSans = Mona_Sans({
@@ -35,19 +35,19 @@ export const metadata: Metadata = {
     default: "Victor A.",
     template: "%s | Victor A.",
   },
-  description: "Software engineer. Builder.",
+  description: DESCRIPTION,
   openGraph: {
     type: 'website',
     url: WEBSITE_URL,
     title: "Victor A.",
-    description: "Software engineer. Builder.",
+    description: DESCRIPTION,
     siteName: 'Victor A.',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
     title: "Victor A.",
-    description: "Software engineer. Builder.",
+    description: DESCRIPTION,
   },
 }
 

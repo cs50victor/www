@@ -1,27 +1,31 @@
-import { CURSOR_IMAGES } from "@/lib/constants";
-import { Cursor } from "./motion-primitives/cursor";
+import Image from 'next/image'
+import { CURSOR_IMAGES } from '@/lib/constants'
+import { Cursor } from './motion-primitives/cursor'
 
 export function CursorText({ text }: { text: string }) {
-  const regex = /<cursor:([^>]+)>([^<]+)<\/cursor>/g;
-  const parts: React.ReactNode[] = [];
-  let lastIndex = 0;
-  let match;
-  
+  const regex = /<cursor:([^>]+)>([^<]+)<\/cursor>/g
+  const parts: React.ReactNode[] = []
+  let lastIndex = 0
+  let match
+
   while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(text.substring(lastIndex, match.index));
+      parts.push(text.substring(lastIndex, match.index))
     }
-    
-    const cursorId = match[1];
-    const cursorContent = match[2];
-    const imageData = CURSOR_IMAGES[cursorId as keyof typeof CURSOR_IMAGES];
-    
+
+    const cursorId = match[1]
+    const cursorContent = match[2]
+    const imageData = CURSOR_IMAGES[cursorId as keyof typeof CURSOR_IMAGES]
+
     if (imageData) {
       parts.push(
-        <span key={`cursor-${parts.length}`} 
-          className="relative cursor-pointer group"
+        <span
+          key={`cursor-${parts.length}`}
+          className="group relative cursor-pointer"
         >
-          <span className="underline underline-offset-6 decoration-dotted">{cursorContent}</span>
+          <span className="underline decoration-dotted underline-offset-6">
+            {cursorContent}
+          </span>
           <Cursor
             attachToParent
             variants={{
@@ -34,28 +38,30 @@ export function CursorText({ text }: { text: string }) {
               duration: 0.3,
               bounce: 0.1,
             }}
-            // className='overflow-hidden absolute top-0 left-0 -translate-y-full z-10'
-            // className="overflow-hidden absolute left-1/2 -translate-x-1/2 bottom-full mb-2 z-50 hidden group-hover:block"
+            className="-mt-32"
             springConfig={{ bounce: 0.01 }}
           >
-            <img
+            <Image
+              width={160}
+              height={160}
+              unoptimized
               src={imageData.src}
               alt={imageData.alt}
-              className='h-40 w-40 object-cover'
+              className="size-40 rounded-lg object-cover"
             />
           </Cursor>
-        </span>
-      );
+        </span>,
+      )
     } else {
-      parts.push(cursorContent);
+      parts.push(cursorContent)
     }
-    
-    lastIndex = match.index + match[0].length;
+
+    lastIndex = match.index + match[0].length
   }
-  
+
   if (lastIndex < text.length) {
-    parts.push(text.substring(lastIndex));
+    parts.push(text.substring(lastIndex))
   }
-  
-  return <>{parts}</>;
+
+  return <>{parts}</>
 }

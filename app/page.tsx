@@ -4,16 +4,20 @@ const ENABLE_PRELOADER = false
 
 import { motion } from 'motion/react'
 import { Magnetic } from '@/components/ui/magnetic'
+import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatedBackground } from '@/components/ui/animated-background'
-import { WORK_EXPERIENCE, SOCIAL_LINKS, ABOUT } from '@/lib/constants'
+import { WORK_EXPERIENCE, SOCIAL_LINKS } from '@/lib/constants'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useEffect } from 'react'
+import { Suspense } from 'react'
 import { CursorText } from '@/components/cursor-text'
 import { InfiniteSlider } from '@/components/motion-primitives/infinite-slider'
 import { ALL_WRITINGS } from './_w'
 // import { BrutalistWorkGrid } from '@/components/brutalist-work-grid'
 import { ChromePreloader } from '@/components/chrome-preloader'
+
+const TABS = ['About', 'Experience', 'Contact']
+const EXPERIENCE_LOGOS = [...new Set(WORK_EXPERIENCE.map(({ img_src }) => img_src))]
 
 const VARIANTS_CONTAINER = {
   hidden: { opacity: 0 },
@@ -78,7 +82,7 @@ export default function HomePage() {
       >
         <motion.main
           variants={VARIANTS_CONTAINER}
-          className='mt-30 mb-40 overflow-x-clip'
+          className='mt-8 mb-24 overflow-x-clip sm:mt-30 sm:mb-40'
           initial="hidden"
           animate="visible"
         >
@@ -90,24 +94,16 @@ export default function HomePage() {
 }
 
 function AnimatedTabsHover() {
-  const TABS = ['About', /* 'Fun', */ 'Experience', 'Contact'] as const;
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const activeTab = searchParams.get('tab') || TABS[0];
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const requestedTab = searchParams.get('tab')
+  const activeTab = TABS.find((tab) => tab === requestedTab) ?? TABS[0]
   
   const handleTabClick = (tab:string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set('tab', tab);
     router.push(`?${params.toString()}`, { scroll: false });
   };
-
-  useEffect(() => {
-    if (!searchParams.has('tab')) {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set('tab', TABS[0]);
-      router.push(`?${params.toString()}`, { scroll: false });
-    }
-  }, []);
 
   return (
     <div className='w-full'>
@@ -126,8 +122,9 @@ function AnimatedTabsHover() {
             <button
               key={tab}
               data-id={tab}
+              aria-pressed={activeTab === tab}
               type='button'
-              className={`px-4 py-1.5 tracking-tight transition-colors duration-300 ${
+              className={`px-3 py-1.5 text-sm tracking-tight sm:px-4 transition-colors duration-300 ${
                 activeTab === tab 
                   ? 'text-zinc-950 dark:text-zinc-50 font-medium'
                   : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50'
@@ -146,9 +143,20 @@ function AnimatedTabsHover() {
           animate="visible"
           key="about-section"
           transition={TRANSITION_SECTION}
-          className='dark:text-foreground/70 leading-6 max-w-4/6 mx-auto'
+          className='mx-auto max-w-md space-y-5 px-3 leading-6 text-pretty dark:text-foreground/80'
         >
-          <CursorText text={ABOUT} />
+          <div>
+            I’m Victor, an engineer at <CursorText text="<cursor:ramp>Ramp</cursor>" />{' '}
+            currently building{' '}
+            <a href="https://glass.ramp.com/" className="underline underline-offset-4">
+              Glass
+            </a>.
+          </div>
+          <div>
+            Before Ramp, I helped build{' '}
+            <CursorText text="<cursor:openinterpreter>Open Interpreter</cursor>" />,
+            a desktop app for editing documents and spreadsheets in plain English.
+          </div>
         </motion.section>
       )}
       
@@ -217,37 +225,42 @@ function AnimatedTabsHover() {
           transition={TRANSITION_SECTION}
           key="experience-section"
         >
-          <div className="group/list flex flex-col max-w-11/12 mx-auto">
-            <div className='mb-10'>
-              <InfiniteSlider speedOnHover={20} gap={24}>
-                {WORK_EXPERIENCE.map(({img_src, company}, index) => (
-                  <img
-                    key={index}
-                    src={img_src}
-                    alt={company}
-                    className='aspect-square w-[100px] rounded-[0px] object-cover filter grayscale hover:grayscale-0'
+          <div className="mx-auto max-w-xl">
+            <div className='mb-6' aria-hidden="true">
+              <InfiniteSlider reverse speed={36} speedOnHover={12} gap={24}>
+                {EXPERIENCE_LOGOS.map((src) => (
+                  <Image
+                    key={src}
+                    src={src}
+                    alt=""
+                    width={96}
+                    height={96}
+                    unoptimized
+                    className="size-24 shrink-0 bg-white object-contain grayscale hover:grayscale-0"
                   />
                 ))}
               </InfiniteSlider>
             </div>
-            {WORK_EXPERIENCE.map(({link, title, company, achievement_summary, start, end}, i) => (
+            {WORK_EXPERIENCE.map(({ link, title, company, achievement_summary, start, end }) => (
               <a
-                className="relative overflow-hidden border-b p-[1px] py-3 transition-opacity duration-300 group-hover/list:opacity-20 hover:!opacity-100"
+                className="block border-b px-3 py-4 transition-colors hover:bg-foreground/5"
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                key={i}
+                key={link}
               >
-                <div className="relative h-full w-full rounded-[15px] p-2">
-                  <div className="relative flex w-full flex-row justify-between">
-                    <div>
-                      <h4 className='mb-2 tracking-tighter'>{title}</h4>
-                      <p>{company}</p>
-                      {achievement_summary && <p className='mt-4 text-sm text-foreground/70 lowercase'>{achievement_summary}</p>}
-                    </div>
-                    <p className='text-sm lowercase'>{start} - {end}</p>
-                  </div>
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h2 className="font-medium tracking-tight">{title}</h2>
+                  <span className="shrink-0 text-sm text-zinc-600 tabular-nums dark:text-zinc-400">
+                    {start === end ? start : `${start} – ${end}`}
+                  </span>
                 </div>
+                <p className="mt-1 text-foreground/80">{company}</p>
+                {achievement_summary && (
+                  <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                    {achievement_summary}
+                  </p>
+                )}
               </a>
             ))}
           </div>
@@ -263,7 +276,7 @@ function AnimatedTabsHover() {
           key="contact-section"
           className='w-full flex items-center justify-center'
         >
-          <div className="flex items-center justify-start space-x-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             {SOCIAL_LINKS.map((link) => (
               <MagneticSocialLink key={link.label} link={link.link}>
                 {link.label}
