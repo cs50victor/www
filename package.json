@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "hooks": "simple-git-hooks",
-    "check": "bun run lint && bun test --coverage --coverage-reporter=text --coverage-reporter=lcov && JAMIE_WORKER_API_KEY=check-only bun run build && tsc --noEmit"
+    "duplicates": "jscpd -f typescript,tsx,javascript -i 'app/_w.ts,**/*.d.ts' --baseline .jscpd-baseline.json --fail-on-new-clones --new-only .",
+    "check": "bun run lint && bun run duplicates && bun test --coverage --coverage-reporter=text --coverage-reporter=lcov && JAMIE_WORKER_API_KEY=check-only bun run build && tsc --noEmit"
   },
   "simple-git-hooks": {
     "pre-commit": "bun run lint-staged"
@@ -79,6 +80,7 @@
     "eslint-config-next": "^16.1.1",
     "eslint-plugin-prettier": "^5.5.4",
     "gray-matter": "^4.0.3",
+    "jscpd": "5.4.4",
     "lint-staged": "17.7.1",
     "postcss": "^8.5.6",
     "prettier": "^3.6.2",
