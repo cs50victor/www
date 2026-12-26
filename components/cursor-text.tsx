@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CURSOR_IMAGES } from "@/lib/constants";
 import { Cursor } from "./motion-primitives/cursor";
 
@@ -34,14 +35,16 @@ export function CursorText({ text }: { text: string }) {
               duration: 0.3,
               bounce: 0.1,
             }}
-            // className='overflow-hidden absolute top-0 left-0 -translate-y-full z-10'
-            // className="overflow-hidden absolute left-1/2 -translate-x-1/2 bottom-full mb-2 z-50 hidden group-hover:block"
+            className="-mt-32"
             springConfig={{ bounce: 0.01 }}
           >
-            <img
+            <Image
+              width={160}
+              height={160}
+              unoptimized
               src={imageData.src}
               alt={imageData.alt}
-              className='h-40 w-40 object-cover'
+              className='size-40 rounded-lg object-cover'
             />
           </Cursor>
         </span>

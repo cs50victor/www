@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
-import { NAME } from '@/lib/constants'
-export const alt = `${NAME} - Software Engineer`
+import { NAME, PROFESSION } from '@/lib/constants'
+export const alt = `${NAME} - ${PROFESSION}`
 export const size = {
   width: 1200,
   height: 630,
@@ -28,7 +28,7 @@ export default async function Image() {
             {NAME}
           </div>
           <div style={{ color: '#666666', fontSize: 24 }}>
-            Software Engineer
+            {PROFESSION}
           </div>
         </div>
       </div>
