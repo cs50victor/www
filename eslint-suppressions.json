@@ -1,0 +1,364 @@
+{
+  "app/_w.generator.ts": {
+    "prettier/prettier": {
+      "count": 1
+    }
+  },
+  "app/api/livekit-token/route.ts": {
+    "prettier/prettier": {
+      "count": 3
+    }
+  },
+  "app/api/pdf-proxy/route.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 4
+    }
+  },
+  "app/api/start-jamie-worker/route.ts": {
+    "prettier/prettier": {
+      "count": 8
+    }
+  },
+  "app/footer.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 2
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "app/fun/jamie/demo-data.ts": {
+    "prettier/prettier": {
+      "count": 154
+    }
+  },
+  "app/fun/jamie/page.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    },
+    "prettier/prettier": {
+      "count": 5
+    },
+    "react-hooks/purity": {
+      "count": 2
+    },
+    "react-hooks/refs": {
+      "count": 3
+    }
+  },
+  "app/fun/layout.tsx": {
+    "prettier/prettier": {
+      "count": 3
+    }
+  },
+  "app/fun/pdf-speed-reader/components/pacer-overlay.tsx": {
+    "prettier/prettier": {
+      "count": 3
+    }
+  },
+  "app/fun/pdf-speed-reader/components/pdf-viewer.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 6
+    }
+  },
+  "app/fun/pdf-speed-reader/components/speed-controls.tsx": {
+    "prettier/prettier": {
+      "count": 2
+    }
+  },
+  "app/fun/pdf-speed-reader/components/upload-zone.tsx": {
+    "prettier/prettier": {
+      "count": 5
+    }
+  },
+  "app/fun/pdf-speed-reader/hooks/use-pacer.ts": {
+    "prettier/prettier": {
+      "count": 2
+    }
+  },
+  "app/fun/pdf-speed-reader/hooks/use-persistence.ts": {
+    "prettier/prettier": {
+      "count": 1
+    }
+  },
+  "app/fun/pdf-speed-reader/lib/line-detection.ts": {
+    "prettier/prettier": {
+      "count": 9
+    }
+  },
+  "app/fun/pdf-speed-reader/page.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 40
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "app/layout.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 52
+    }
+  },
+  "app/opengraph-image.tsx": {
+    "prettier/prettier": {
+      "count": 4
+    }
+  },
+  "app/page.tsx": {
+    "@next/next/no-img-element": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 57
+    },
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    }
+  },
+  "app/sitemap.ts": {
+    "prettier/prettier": {
+      "count": 4
+    }
+  },
+  "app/t/[slug]/opengraph-image.tsx": {
+    "prettier/prettier": {
+      "count": 21
+    }
+  },
+  "app/t/[slug]/page.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "prettier/prettier": {
+      "count": 11
+    }
+  },
+  "app/t/copybutton.tsx": {
+    "prettier/prettier": {
+      "count": 3
+    }
+  },
+  "app/t/layout.tsx": {
+    "prettier/prettier": {
+      "count": 7
+    }
+  },
+  "app/t/opengraph-image.tsx": {
+    "prettier/prettier": {
+      "count": 4
+    }
+  },
+  "app/t/we-only-need-mcps-because-we-dont-trust-llms/opengraph-image.tsx": {
+    "jsx-a11y/alt-text": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 1
+    }
+  },
+  "components/blog-link.tsx": {
+    "@next/next/no-img-element": {
+      "count": 1
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "components/brutalist-work-grid.tsx": {
+    "prettier/prettier": {
+      "count": 11
+    }
+  },
+  "components/chrome-preloader.tsx": {
+    "@next/next/no-img-element": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 6
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "components/cursor-text.tsx": {
+    "@next/next/no-img-element": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 27
+    }
+  },
+  "components/jamie-horizontal-timeline.tsx": {
+    "prettier/prettier": {
+      "count": 45
+    }
+  },
+  "components/jamie-timeline-modal.tsx": {
+    "prettier/prettier": {
+      "count": 41
+    }
+  },
+  "components/kibo-ui/code-block/index.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 266
+    }
+  },
+  "components/kibo-ui/code-block/server.tsx": {
+    "prettier/prettier": {
+      "count": 19
+    }
+  },
+  "components/kibo-ui/snippet/code-snippet.tsx": {
+    "prettier/prettier": {
+      "count": 21
+    }
+  },
+  "components/kibo-ui/snippet/index.tsx": {
+    "prettier/prettier": {
+      "count": 39
+    }
+  },
+  "components/motion-primitives/cursor.tsx": {
+    "prettier/prettier": {
+      "count": 57
+    },
+    "react-hooks/exhaustive-deps": {
+      "count": 3
+    }
+  },
+  "components/motion-primitives/infinite-slider.tsx": {
+    "prettier/prettier": {
+      "count": 41
+    }
+  },
+  "components/motion-primitives/progressive-blur.tsx": {
+    "prettier/prettier": {
+      "count": 19
+    }
+  },
+  "components/ui/animated-background.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "components/ui/button.tsx": {
+    "prettier/prettier": {
+      "count": 23
+    }
+  },
+  "components/ui/collapsible.tsx": {
+    "prettier/prettier": {
+      "count": 2
+    }
+  },
+  "components/ui/dialog.tsx": {
+    "prettier/prettier": {
+      "count": 16
+    }
+  },
+  "components/ui/input.tsx": {
+    "prettier/prettier": {
+      "count": 7
+    }
+  },
+  "components/ui/magnetic.tsx": {
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "components/ui/morphing-dialog.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 2
+    }
+  },
+  "components/ui/orb.tsx": {
+    "complexity": {
+      "count": 1
+    },
+    "prettier/prettier": {
+      "count": 28
+    },
+    "react-hooks/immutability": {
+      "count": 3
+    },
+    "react-hooks/purity": {
+      "count": 1
+    }
+  },
+  "components/ui/scroll-progress.tsx": {
+    "react-hooks/refs": {
+      "count": 1
+    }
+  },
+  "components/ui/select.tsx": {
+    "prettier/prettier": {
+      "count": 24
+    }
+  },
+  "components/ui/tabs.tsx": {
+    "prettier/prettier": {
+      "count": 9
+    }
+  },
+  "components/ui/tooltip.tsx": {
+    "prettier/prettier": {
+      "count": 6
+    }
+  },
+  "hooks/useMediaPermission.ts": {
+    "prettier/prettier": {
+      "count": 2
+    }
+  },
+  "lib/constants.ts": {
+    "prettier/prettier": {
+      "count": 68
+    }
+  },
+  "lib/nameGenerator.ts": {
+    "prettier/prettier": {
+      "count": 6
+    }
+  },
+  "lib/posts.ts": {
+    "prettier/prettier": {
+      "count": 4
+    }
+  },
+  "lib/utils.ts": {
+    "prettier/prettier": {
+      "count": 2
+    }
+  },
+  "next.config.ts": {
+    "prettier/prettier": {
+      "count": 13
+    }
+  },
+  "postcss.config.mjs": {
+    "prettier/prettier": {
+      "count": 2
+    }
+  }
+}
