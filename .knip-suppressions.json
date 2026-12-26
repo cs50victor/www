@@ -95,7 +95,6 @@
     "lib/constants.ts": {
       "exports": {
         "EMAIL": {},
-        "PROFESSION": {},
         "WORKS": {}
       }
     },
