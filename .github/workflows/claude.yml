@@ -41,7 +41,7 @@ jobs:
           timeout_minutes: '60'
           trigger_phrase: '@vicatnight'
           custom_instructions: |
-                      Follow the CLAUDE.md guidelines strictly.
+                      Follow the AGENTS.md guidelines strictly.
                       Commit changes with descriptive messages.
           allowed_tools: "Bash,Edit,Read,Write,Glob,Grep,LS,MultiEdit,NotebookRead,NotebookEdit,Python"
 

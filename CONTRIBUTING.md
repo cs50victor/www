@@ -2,7 +2,7 @@
 
 ## vic.so
 
-Follow [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) alongside this guide.
+Follow [AGENTS.md](AGENTS.md) alongside this guide.
 Keep changes simple. End MDX metadata with `};` and never hand-edit `app/_w.ts`.
 Run [the full checks](README.md#development), including `bun run build`, before
 pushing. Follow the session completion and push requirements in AGENTS.md.
