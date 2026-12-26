@@ -7,7 +7,14 @@
     "build": "bun run app/_w.generator.cli.ts && next build",
     "start": "next start",
     "lint": "eslint .",
+    "hooks": "simple-git-hooks",
     "check": "bun run lint && bun test --coverage --coverage-reporter=text --coverage-reporter=lcov && JAMIE_WORKER_API_KEY=check-only bun run build && tsc --noEmit"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "bun run lint-staged"
+  },
+  "lint-staged": {
+    "*.{js,mjs,ts,tsx}": "eslint --no-warn-ignored"
   },
   "dependencies": {
     "@icons-pack/react-simple-icons": "^13.8.0",
@@ -72,9 +79,11 @@
     "eslint-config-next": "^16.1.1",
     "eslint-plugin-prettier": "^5.5.4",
     "gray-matter": "^4.0.3",
+    "lint-staged": "17.7.1",
     "postcss": "^8.5.6",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "0.6.10",
+    "simple-git-hooks": "2.14.0",
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.1.15",
     "typescript": "^5.9.3"

@@ -6,9 +6,12 @@ Use Node 24 and Bun 1.4.4. From a fresh clone:
 
 ```sh
 bun install --frozen-lockfile
+bun run hooks
 bun run check
 ```
 
+`bun run hooks` installs a pre-commit hook that lints staged JS and TypeScript
+with ESLint and Prettier. Check for existing local hooks before installing.
 `bun run check` runs the same checks as PR CI: Next.js lint rules, formatting,
 complexity, Bun tests (including the generator CLI),
 text and LCOV coverage, a production build and strict TypeScript.
