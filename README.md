@@ -27,7 +27,10 @@ ESLint and Knip suppressions with `bunx eslint . --prune-suppressions` and
 `bunx knip --prune-suppressions`. Review changes to `.jscpd-baseline.json`
 after removing duplicates. Do not baseline new violations.
 
-See [Contributing](CONTRIBUTING.md).
+See [Contributing](CONTRIBUTING.md). The separate [vstack](https://github.com/cs50victor/vstack)
+review workflow uses the repository Actions secret `OPENAI_API_KEY` and
+variable `OPENAI_BASE_URL` (gateway base, without `/responses`). Use
+`/vstack review` to rerun it without invoking the Claude assistant.
 
 
 <!-- - **Framework**: [Next.js](https://nextjs.org/) -->
