@@ -10,7 +10,12 @@ export interface WritingPost {
   tags?: string[]
 }
 
-const PUBLISHED_WRITING_SLUGS = new Set<string>()
+const PUBLISHED_WRITING_SLUGS = new Set([
+  '/t/dev-tools-that-bring-me-joy',
+  '/t/we-only-need-mcps-because-we-dont-trust-llms',
+  '/t/no-handbook',
+  '/t/to-think',
+])
 
 export function extractMetadataString(source: string, key: string) {
   const match = source.match(

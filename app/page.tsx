@@ -16,7 +16,7 @@ import { ALL_WRITINGS } from './_w'
 // import { BrutalistWorkGrid } from '@/components/brutalist-work-grid'
 import { ChromePreloader } from '@/components/chrome-preloader'
 
-const TABS = ['About', 'Experience', 'Contact']
+const TABS = ['About', 'Thoughts', 'Experience', 'Contact']
 const EXPERIENCE_LOGOS = [...new Set(WORK_EXPERIENCE.map(({ img_src }) => img_src))]
 
 const VARIANTS_CONTAINER = {
@@ -124,7 +124,7 @@ function AnimatedTabsHover() {
               data-id={tab}
               aria-pressed={activeTab === tab}
               type='button'
-              className={`px-3 py-1.5 text-sm tracking-tight sm:px-4 transition-colors duration-300 ${
+              className={`px-1 py-1.5 text-sm tracking-tight min-[380px]:px-3 sm:px-4 transition-colors duration-300 ${
                 activeTab === tab 
                   ? 'text-zinc-950 dark:text-zinc-50 font-medium'
                   : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50'
@@ -172,7 +172,7 @@ function AnimatedTabsHover() {
         </motion.section>
       )} */}
 
-      {false && activeTab === 'Thoughts' && (
+      {activeTab === 'Thoughts' && (
         <motion.section
           variants={VARIANTS_SECTION}
           initial="hidden"
@@ -180,39 +180,24 @@ function AnimatedTabsHover() {
           transition={TRANSITION_SECTION}
           key="writing-section"
         >
-          <div className="group/list flex flex-col max-w-xl mx-auto">
-            {(() => {
-              const grouped: Record<string, Array<typeof ALL_WRITINGS[number] & { day: string; month: string; year: string }>> = {}
-              for (const post of ALL_WRITINGS) {
-                const [month, day, year] = post.date.split('/')
-                if (!grouped[year]) grouped[year] = []
-                grouped[year].push({ ...post, day, month, year })
-              }
-              return Object.entries(grouped)
-                .sort(([a], [b]) => Number(b) - Number(a))
-                .map(([year, posts]) => (
-                  <div key={year}>
-                    {posts.map((post, i) => (
-                      <Link
-                        key={post.slug}
-                        href={post.slug}
-                        className="grid grid-cols-[3.5rem_1fr_auto] items-start border-b border-zinc-200 dark:border-zinc-800 py-3 transition-opacity duration-300 group-hover/list:opacity-20 hover:!opacity-100"
-                      >
-                        <span className="text-sm text-zinc-400 dark:text-zinc-500">
-                          {i === 0 ? year : ''}
-                        </span>
-                        <div className="min-w-0">
-                          <span>{post.title}</span>
-                          <p className="text-sm text-zinc-400 dark:text-zinc-500 truncate">{post.description}</p>
-                        </div>
-                        <span className="ml-4 self-start text-sm text-zinc-400 tabular-nums dark:text-zinc-500">
-                          {post.month}/{post.day}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ))
-            })()}
+          <div className="mx-auto max-w-xl">
+            {ALL_WRITINGS.map(({ slug, title, description, date }) => (
+              <Link
+                key={slug}
+                href={slug}
+                className="hover:bg-foreground/5 block border-b px-3 py-4 transition-colors"
+              >
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h2 className="font-medium tracking-tight">{title}</h2>
+                  <span className="shrink-0 text-sm text-zinc-600 tabular-nums dark:text-zinc-400">
+                    {date}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                  {description}
+                </p>
+              </Link>
+            ))}
           </div>
         </motion.section>
       )}
