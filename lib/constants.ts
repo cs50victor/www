@@ -28,7 +28,6 @@ export const DESCRIPTION = 'Victor A. is a senior software engineer on Ramp’s 
 export const ABOUT = [
   'I’m Victor, a senior software engineer on the Applied AI team at <cursor:ramp>Ramp</cursor> in <cursor:nyc>New York City</cursor>.',
   'Before Ramp, I helped build <cursor:openinterpreter>Open Interpreter</cursor>, a desktop app for editing documents and spreadsheets in plain English.',
-  'I’m pursuing a master’s in AI at the University of the Cumberlands. I’m interested in how agents decide when to act and when to ask for permission.',
 ]
 
 export const CURSOR_IMAGES = {
