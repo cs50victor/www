@@ -7,7 +7,7 @@ import { Magnetic } from '@/components/ui/magnetic'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatedBackground } from '@/components/ui/animated-background'
-import { WORK_EXPERIENCE, SOCIAL_LINKS, ABOUT } from '@/lib/constants'
+import { WORK_EXPERIENCE, SOCIAL_LINKS } from '@/lib/constants'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import { CursorText } from '@/components/cursor-text'
@@ -145,11 +145,18 @@ function AnimatedTabsHover() {
           transition={TRANSITION_SECTION}
           className='mx-auto max-w-md space-y-5 px-3 leading-6 text-pretty dark:text-foreground/80'
         >
-          {ABOUT.map((paragraph) => (
-            <div key={paragraph}>
-              <CursorText text={paragraph} />
-            </div>
-          ))}
+          <div>
+            I’m Victor, an engineer at <CursorText text="<cursor:ramp>Ramp</cursor>" />{' '}
+            currently building{' '}
+            <a href="https://glass.ramp.com/" className="underline underline-offset-4">
+              Glass
+            </a>.
+          </div>
+          <div>
+            Before Ramp, I helped build{' '}
+            <CursorText text="<cursor:openinterpreter>Open Interpreter</cursor>" />,
+            a desktop app for editing documents and spreadsheets in plain English.
+          </div>
         </motion.section>
       )}
       

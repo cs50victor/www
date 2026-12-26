@@ -23,18 +23,9 @@ type SocialLink = {
 export const WEBSITE_URL = 'https://vic.so'
 export const NAME = 'Victor A.'
 export const PROFESSION = 'Senior Software Engineer'
-export const DESCRIPTION = 'Victor A. is a senior software engineer on Ramp’s Applied AI team in New York City. Previously at Open Interpreter.'
-
-export const ABOUT = [
-  'I’m Victor, a senior software engineer on the Applied AI team at <cursor:ramp>Ramp</cursor> in <cursor:nyc>New York City</cursor>.',
-  'Before Ramp, I helped build <cursor:openinterpreter>Open Interpreter</cursor>, a desktop app for editing documents and spreadsheets in plain English.',
-]
+export const DESCRIPTION = 'Victor A. is an engineer at Ramp currently building Glass. Previously at Open Interpreter.'
 
 export const CURSOR_IMAGES = {
-  nyc: {
-    src: 'https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=400&h=400&fit=crop&q=85',
-    alt: 'New York City at dusk',
-  },
   ramp: {
     src: '/images/ramp-card.webp',
     alt: 'A black Ramp corporate card on a yellow background',
