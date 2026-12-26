@@ -1,5 +1,23 @@
 # vic.so
 
+## Development
+
+Use Node 24 and Bun 1.4.4. From a fresh clone:
+
+```sh
+bun install --frozen-lockfile
+bun run check
+```
+
+`bun run check` runs the same checks as PR CI: Bun tests (including the
+generator CLI), text and LCOV coverage, a production build and strict
+TypeScript.
+The check uses a placeholder worker key only for the build because the Jamie
+route validates it on import. Do not deploy that output.
+
+Use `bun run dev` for local development. For a standalone `bun run build`,
+set `JAMIE_WORKER_API_KEY` in your environment. Google Fonts requires network
+access during the build.
 
 <!-- - **Framework**: [Next.js](https://nextjs.org/) -->
 <!-- - **Deployment**: [Vercel](https://vercel.com) -->
@@ -18,4 +36,3 @@
 <!-- https://kunall.is/posts/not-art/ -->
 <!-- https://kunall.is/posts/alone/ -->
 <!-- https://www.kibo-ui.com/components/tree?utm_source=github&utm_medium=referral&utm_campaign=mrlightful/shadcn-tree-view -->
-
