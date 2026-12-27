@@ -38,6 +38,17 @@ const TRANSITION_SECTION = {
   duration: 0.3,
 }
 
+function EntryHeader({ title, date }: { title: string; date: string }) {
+  return (
+    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+      <h2 className="font-medium tracking-tight">{title}</h2>
+      <span className="shrink-0 text-sm text-zinc-600 tabular-nums dark:text-zinc-400">
+        {date}
+      </span>
+    </div>
+  )
+}
+
 function MagneticSocialLink({
   children,
   link,
@@ -187,12 +198,7 @@ function AnimatedTabsHover() {
                 href={slug}
                 className="hover:bg-foreground/5 block border-b px-3 py-4 transition-colors"
               >
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h2 className="font-medium tracking-tight">{title}</h2>
-                  <span className="shrink-0 text-sm text-zinc-600 tabular-nums dark:text-zinc-400">
-                    {date}
-                  </span>
-                </div>
+                <EntryHeader title={title} date={date} />
                 <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
                   {description}
                 </p>
@@ -234,12 +240,10 @@ function AnimatedTabsHover() {
                 rel="noopener noreferrer"
                 key={link}
               >
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h2 className="font-medium tracking-tight">{title}</h2>
-                  <span className="shrink-0 text-sm text-zinc-600 tabular-nums dark:text-zinc-400">
-                    {start === end ? start : `${start} – ${end}`}
-                  </span>
-                </div>
+                <EntryHeader
+                  title={title}
+                  date={start === end ? start : `${start} – ${end}`}
+                />
                 <p className="mt-1 text-foreground/80">{company}</p>
                 {achievement_summary && (
                   <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
