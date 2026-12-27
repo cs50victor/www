@@ -116,7 +116,7 @@
   },
   "app/page.tsx": {
     "prettier/prettier": {
-      "count": 55
+      "count": 49
     }
   },
   "app/sitemap.ts": {
