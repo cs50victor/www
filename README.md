@@ -46,3 +46,5 @@ See [Contributing](CONTRIBUTING.md).
 <!-- https://kunall.is/posts/not-art/ -->
 <!-- https://kunall.is/posts/alone/ -->
 <!-- https://www.kibo-ui.com/components/tree?utm_source=github&utm_medium=referral&utm_campaign=mrlightful/shadcn-tree-view -->
+
+<!-- Temporary verification of the PR checks after #24. -->
